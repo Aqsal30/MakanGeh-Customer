@@ -6,6 +6,8 @@ const useCartStore = create(
     (set) => ({
       cart: [],
       order: [],
+      pendingCheckout: null,
+
       addToCart: (item) =>
         set((state) => {
           const existingItem = state.cart.find(
@@ -75,18 +77,32 @@ const useCartStore = create(
 
       savedOrder: (OrderId) => 
         set((state) => ({
-          order: [
-            ...state.order,
-            {
-              OrderId,
-              Tanggal: new Date().toLocaleString("id-ID"),
-            }
-          ]
+          order: state.order.some(
+            (item) => item.OrderId === OrderId
+          )
+            ? state.order
+            : [
+                ...state.order,
+                {
+                  OrderId,
+                  Tanggal: new Date().toLocaleString("id-ID"),
+                }
+              ]
         })),
 
       clearOrder: () => set((state) => ({
         order: []
-      }))
+      })),
+
+      setPendingCheckout: (checkout) => set({ 
+        pendingCheckout: checkout
+      }),
+      
+      clearPendingCheckout: () => set({
+        pendingCheckout: null
+      }),
+
+
     }),
     {
       name: "cart-storage",
