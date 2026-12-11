@@ -122,7 +122,7 @@ const Keranjang = () => {
             );
           }
 
-          if(data?.orderId === null){
+          if(!data || data.orderId === null){
             throw new Error("Order confirmation was incomplete");
           }
           
