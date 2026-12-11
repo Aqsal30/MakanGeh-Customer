@@ -56,7 +56,7 @@ const Keranjang = () => {
     (state) => state.setPendingCheckout
   );
 
-  const clearPending = useCartStore(
+  const clearPendingCheckout = useCartStore(
     (state) => state.clearPendingCheckout
   );
 
@@ -252,8 +252,8 @@ const Keranjang = () => {
       {hasPendingCheckout &&
         <div className="alert alert-error mx-2 w-auto">
           <span>
-            Pesanan anda sebelumnya gagal
-            Harap coba pesan kembali
+            Pesanan sebelumnya belum terkonfirmasi.
+            Silakan coba kembali untuk memeriksa status pesanan.
           </span>
         </div>
       }

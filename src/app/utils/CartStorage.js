@@ -10,6 +10,9 @@ const useCartStore = create(
 
       addToCart: (item) =>
         set((state) => {
+          if (state.pendingCheckout){
+            return state;
+          }
           const existingItem = state.cart.find(
             (cartItem) => 
               cartItem.menu_id === item.menu_id &&
@@ -41,35 +44,51 @@ const useCartStore = create(
         }),
 
       removeFromCart: (id) =>
-        set((state) => ({
-          cart: state.cart.filter(
-            (item) => item.id !== id
-          ),
-        })),
+        set((state) => {
+          if (state.pendingCheckout){
+            return state;
+          }
+          return{
+            cart: state.cart.filter(
+              (item) => item.id !== id
+            )
+          };
+        }),
 
       increaseQuantity: (id) =>
-        set((state) => ({
-          cart: state.cart.map((cartItem) =>
-          cartItem.id === id 
-          ?{
-            ...cartItem,
-            quantity: cartItem.quantity + 1,
-          } 
-          : cartItem
+        set((state) => {
+          if (state.pendingCheckout){
+            return state;
+          }
+          return{
+            cart: state.cart.map((cartItem) =>
+              cartItem.id === id 
+            ?{
+              ...cartItem,
+              quantity: cartItem.quantity + 1,
+            } 
+            : cartItem
           ),
-        })),
+          };
+        }),
         
       decreaseQuantity: (id) =>
-        set((state) => ({
-          cart: state.cart.map((cartItem) =>
-          cartItem.id === id 
-          ?{
-            ...cartItem,
-            quantity: cartItem.quantity - 1,
-          } 
-          : cartItem
+        set((state) => {
+          if (state.pendingCheckout){
+            return state;
+          }
+          return{
+
+            cart: state.cart.map((cartItem) =>
+              cartItem.id === id 
+            ?{
+              ...cartItem,
+              quantity: cartItem.quantity - 1,
+            } 
+            : cartItem
           ).filter((cartItem) => cartItem.quantity > 0)
-        })),
+        }
+        }),
         
       clearCart: () => set((state) => ({
         cart: []

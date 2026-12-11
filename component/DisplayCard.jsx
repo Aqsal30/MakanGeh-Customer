@@ -10,8 +10,13 @@ const DisplayCard = ({data, index}) => {
     const modalref = useRef(null);
     const cart = useCartStore(
       (state) => state.addToCart
-    )
+    );
+    const pendingCheckout = useCartStore(
+      (state) => state.pendingCheckout
+    );
+
     const Pesan = (event, data) => {
+      if (pendingCheckout) return;
       const defaultoption = {}
       data.option.forEach((item)=>{
       defaultoption[item.option_id]={label:item.label,value:item.value[0]}
@@ -45,7 +50,7 @@ const DisplayCard = ({data, index}) => {
               </div>
               <div className='w-full h-8 flex flex-row rounded-b-md justify-between items-center'>
                 <p className="text-[12px] text-primer font-bold ml-2">Rp {formatPrice(data.harga)}</p>
-                <button id='AddItem' aria-label='AddItem' className="btn btn-square size-5 mr-2 bg-primer text-white border-sekunder flex justify-center items-center" onClick={(e)=>Pesan(e,data)}> <Plus/> </button>
+                <button id='AddItem' aria-label='AddItem' disabled={Boolean(pendingCheckout)} className="btn btn-square size-5 mr-2 bg-primer text-white border-sekunder flex justify-center items-center" onClick={(e)=>Pesan(e,data)}> <Plus/> </button>
               </div>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { ArrowLeft, Minus, Plus } from "lucide-react"
 import { useState } from "react"
 import useModalStore from '../src/app/utils/CartStorage';
 import Image from "next/image";
+import useCartStore from "../src/app/utils/CartStorage";
 const OrderModal = ({ref, data}) => { 
   const [notes, setNotes] = useState("")
   const [qty, setQty] = useState(1)
@@ -14,7 +15,12 @@ const OrderModal = ({ref, data}) => {
     (state) => state.addToCart
   )
 
+  const pendingCheckout = useCartStore(
+    (state) => state.pendingCheckout
+  )
+
   const Order = (data) => {
+    if(pendingCheckout) return;
     cart({menu_id:data.menu_id, desc:data.deskripsi_singkat, name:data.nama_menu, quantity:qty, harga:data.harga, img:data.img_url, option:select, note:notes})
     ref.current.close()
   }
@@ -89,7 +95,7 @@ const OrderModal = ({ref, data}) => {
                 <p className="font-bold text-white">{qty}</p>
                 <button className="btn btn-circle size-9 mr-1 flex justify-center items-center" onClick={()=> setQty((e)=>e+1)}><Plus/></button>
               </div>
-              <button className="btn w-[50%] h-10 rounded-full bg-primer border-sekunder" onClick={() => Order(data)}>Add to cart</button>
+              <button disabled={Boolean(pendingCheckout)} className="btn w-[50%] h-10 rounded-full bg-primer border-sekunder" onClick={() => Order(data)}>Add to cart</button>
             </div>
           </div>
         </div>
